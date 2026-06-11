@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroNova</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div id="screen-login" class="screen active">
+    <div class="login-wrapper">
+      <div class="login-form-side">
+        <div class="logo">
+          <span class="logo-icon">🌿</span>
+          <div>
+            <div class="logo-name">AgroNova</div>
+            <div class="logo-tagline">Tu aliado en el campo</div>
+          </div>
+        </div>
+
+        <h2 class="login-title">Inicia sesión</h2>
+        <p class="login-sub">Bienvenido de nuevo</p>
+
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="email" id="login-email" placeholder="correo@ejemplo.inicio" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="login-pass" placeholder="contraseña" />
+          <span class="input-icon-right" id="toggle-pass">👁️</span>
+        </div>
+
+        <div class="login-options">
+          <label class="remember-me"><input type="checkbox" /> Recordarme</label>
+          <span class="forgot-link">¿Olvidaste tu contraseña?</span>
+        </div>
+
+        <button class="btn-primary full-width" id="btn-login">Iniciar sesión</button>
+        <p class="register-link">¿No tienes cuenta? <span>Regístrate aqui</span></p>
+      </div>
+
+      <div class="login-image-side">
+        <div class="login-image-overlay"></div>
+        <div class="login-tagline-box">
+          <span class="login-leaf">🌿</span>
+          <h1>Cultiva mejor con<br />información<br />inteligente</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div id="screen-app" class="screen">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span>🌿</span>
+        <span class="logo-name">AgroNova</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-page="inicio"><span>🏠</span> Inicio</a>
+        <a class="nav-item" data-page="cultivos"><span>🌱</span> Mis cultivos</a>
+        <a class="nav-item" data-page="actividades"><span>📋</span> Actividades</a>
+        <a class="nav-item" data-page="clima"><span>🌤️</span> Clima</a>
+        <a class="nav-item" data-page="recomendaciones"><span>💡</span> Recomendaciones</a>
+        <a class="nav-item" data-page="alertas"><span>🔔</span> Alertas</a>
+        <a class="nav-item" data-page="perfil"><span>👤</span> Perfil</a>
+      </nav>
+      <div class="sidebar-logout" id="btn-logout"><span>🚪</span> Cerrar sesión</div>
+    </aside>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      <div class="topbar-right">
+        <span class="notif-bell" id="notif-bell">🔔 <span class="notif-badge">2</span></span>
+        <div class="topbar-user">
+          <div class="avatar">L</div>
+          <span>Hola, <strong>LAURA</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- PAGE: INICIO -->
+      <div class="page active" id="page-inicio">
+        <h2 class="welcome-title">¡Bienvenida, Laura!</h2>
+        <p class="welcome-sub">Aquí tienes el resumen de tu agricultura</p>
+
+        <div class="stats-grid">
+          <div class="stat-card" data-nav="cultivos">
+            <div class="stat-icon">🌿</div>
+            <div>
+              <div class="stat-label">Cultivos activos</div>
+              <div class="stat-value" id="stat-cultivos">3</div>
+            </div>
+            <div class="stat-link">Ver mis cultivos →</div>
+          </div>
+          <div class="stat-card" data-nav="actividades">
+            <div class="stat-icon">📋</div>
+            <div>
+              <div class="stat-label">Actividades</div>
+              <div class="stat-value" id="stat-actividades">3</div>
+            </div>
+            <div class="stat-link">Ver mis actividades →</div>
+          </div>
+          <div class="stat-card" data-nav="alertas">
+            <div class="stat-icon alert-icon">⚠️</div>
+            <div>
+              <div class="stat-label">Alertas</div>
+              <div class="stat-value">2</div>
+            </div>
+            <div class="stat-link">Ver mis alertas →</div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="card weather-card">
+            <div class="card-title">Clima actual</div>
+            <div class="weather-location">Manizales, Caldas</div>
+            <div class="weather-main">
+              <span class="weather-icon">⛅</span>
+              <div>
+                <div class="weather-temp">28 °C</div>
+                <div class="weather-desc">Parcialmente nublado</div>
+              </div>
+            </div>
+            <button class="btn-primary" data-nav="clima">Ver pronóstico</button>
+          </div>
+          <div class="card rec-card">
+            <div class="card-title green">Recomendaciones destacadas</div>
+            <div class="rec-highlight">
+              <div class="rec-leaf-icon">🌿</div>
+              <div>
+                <p>Se esperan lluvias moderadas en los próximos días.</p>
+                <p>Evita el riego y asegúrate de tener buen drenaje en tus cultivos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Mis cultivos</div>
+          <div class="cultivos-mini-grid" id="cultivos-mini"></div>
+        </div>
+      </div>
+
+      <!-- PAGE: CULTIVOS -->
+      <div class="page" id="page-cultivos">
+        <div class="page-header">
+          <h2 class="page-title">Mis cultivos</h2>
+          <button class="btn-primary" id="btn-add-cultivo">+ Agregar cultivo</button>
+        </div>
+
+        <div class="form-card hidden" id="form-cultivo">
+          <div class="form-title">Nuevo cultivo</div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Nombre del cultivo</label>
+              <input type="text" id="c-nombre" placeholder="Ej: Maíz" />
+            </div>
+            <div class="form-field">
+              <label>Área (hectáreas)</label>
+              <input type="number" id="c-area" placeholder="Ej: 1.5" step="0.1" />
+            </div>
+            <div class="form-field">
+              <label>Fecha de siembra</label>
+              <input type="text" id="c-siembra" placeholder="DD/MM/YYYY" />
+            </div>
+            <div class="form-field">
+              <label>Estado</label>
+              <select id="c-estado">
+                <option>Saludable</option>
+                <option>Atención</option>
+                <option>Crítico</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="btn-save-cultivo">Guardar</button>
+            <button class="btn-secondary" id="btn-cancel-cultivo">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="list" id="list-cultivos"></div>
+      </div>
+
+      <!-- PAGE: ACTIVIDADES -->
+      <div class="page" id="page-actividades">
+        <div class="page-header">
+          <h2 class="page-title">Registro de Actividades</h2>
+          <button class="btn-primary" id="btn-add-actividad">+ Nueva actividad</button>
+        </div>
+
+        <div class="form-card hidden" id="form-actividad">
+          <div class="form-title">Nueva actividad</div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Nombre</label>
+              <input type="text" id="a-nombre" placeholder="Ej: Riego de maíz" />
+            </div>
+            <div class="form-field">
+              <label>Tipo</label>
+              <select id="a-tipo">
+                <option>Riego</option>
+                <option>Plagicida</option>
+                <option>Podar</option>
+                <option>Fertilizar</option>
+              </select>
+            </div>
+            <div class="form-field span-2">
+              <label>Fecha y hora</label>
+              <input type="text" id="a-fecha" placeholder="Ej: 20 Mayo 2026 - 8:00 am" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" id="btn-save-actividad">Guardar</button>
+            <button class="btn-secondary" id="btn-cancel-actividad">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="list" id="list-actividades"></div>
+      </div>
+
+      <!-- PAGE: CLIMA -->
+      <div class="page" id="page-clima">
+        <div class="page-header">
+          <h2 class="page-title">Clima</h2>
+          <button class="btn-primary">Ver pronostico</button>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title">Clima actual</div>
+          <div class="weather-location">Manizales, Caldas</div>
+          <div class="weather-detail-layout">
+            <div class="weather-main large">
+              <span class="weather-icon big">⛅</span>
+              <div>
+                <div class="weather-temp big">28 °C</div>
+                <div class="weather-desc">Parcialmente nublado</div>
+              </div>
+            </div>
+            <div class="weather-stats">
+              <div class="weather-stat">
+                <span>💧</span>
+                <span class="ws-label">Humedad</span>
+                <span class="ws-val">60%</span>
+              </div>
+              <div class="weather-stat">
+                <span>🌬️</span>
+                <span class="ws-label">Viento</span>
+                <span class="ws-val">12 km/h</span>
+              </div>
+              <div class="weather-stat">
+                <span>🌧️</span>
+                <span class="ws-label">Prob. lluvia</span>
+                <span class="ws-val">20%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card rec-card">
+          <div class="card-title">Recomendación según clima</div>
+          <div class="rec-highlight">
+            <span style="font-size:40px">🌱</span>
+            <p>No se esperan lluvias fuertes. Es buen momento para fertilización.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE: RECOMENDACIONES -->
+      <div class="page" id="page-recomendaciones">
+        <div class="page-header">
+          <h2 class="page-title">Recomendaciones</h2>
+        </div>
+        <div class="list" id="list-recomendaciones"></div>
+      </div>
+
+      <!-- PAGE: ALERTAS -->
+      <div class="page" id="page-alertas">
+        <div class="page-header">
+          <h2 class="page-title">Alertas</h2>
+        </div>
+        <div class="list" id="list-alertas"></div>
+      </div>
+
+      <!-- PAGE: PERFIL -->
+      <div class="page" id="page-perfil">
+        <div class="page-header">
+          <h2 class="page-title">Perfil</h2>
+        </div>
+        <div class="card perfil-card">
+          <div class="perfil-header">
+            <div class="avatar large">LS</div>
+            <div>
+              <div class="perfil-name">Laura Sofía</div>
+              <div class="perfil-role">Agricultora · Manizales, Caldas</div>
+            </div>
+          </div>
+          <div class="perfil-data">
+            <div class="perfil-row"><span>Correo</span><span>laura.sofia@correo.com</span></div>
+            <div class="perfil-row"><span>Teléfono</span><span>+57 300 000 0000</span></div>
+            <div class="perfil-row"><span>Ubicación</span><span>Manizales, Caldas</span></div>
+            <div class="perfil-row"><span>Cultivos activos</span><span id="perfil-cultivos">3</span></div>
+          </div>
+          <button class="btn-primary" style="margin-top:20px">Editar perfil</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
